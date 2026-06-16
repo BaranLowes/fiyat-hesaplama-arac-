@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiyat Hesaplama Aracı - SaaS Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Arayüzü -->
+        <div class="dashboard">
+            <!-- Sol Sütun - Yan Menü -->
+            <div class="sidebar">
+                <div class="menu-item active" data-page="panel">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Panel</span>
+                </div>
+                <div class="menu-item" data-page="projeler">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Projeler</span>
+                </div>
+                <div class="menu-item" data-page="gecmis">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Geçmiş</span>
+                </div>
+                <div class="menu-item" data-page="ayarlar">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Ayarlar</span>
+                </div>
+                <div class="menu-item" data-page="yardim">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Yardım</span>
+                </div>
+            </div>
+
+            <!-- Orta Sütun - İçerik Alanı -->
+            <div class="main-content">
+                <!-- Panel Sayfası -->
+                <div class="page-content active" id="page-panel">
+                    <h2 class="section-title">PLANINIZI YAPILANDIRIN</h2>
+                    
+                    <!-- Ekip Üyeleri Slider -->
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <label>Ekip Üyeleri</label>
+                            <span class="slider-value" id="users-value">185 Kullanıcı</span>
+                        </div>
+                        <input type="range" class="slider" id="users-slider" min="10" max="500" value="185">
+                    </div>
+
+                    <!-- Depolama Slider -->
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <label>Depolama</label>
+                            <span class="slider-value" id="storage-value">1250 GB</span>
+                        </div>
+                        <input type="range" class="slider" id="storage-slider" min="100" max="5000" value="1250">
+                    </div>
+
+                    <!-- Destek Seviyesi -->
+                    <div class="support-level">
+                        <label>Destek Seviyesi</label>
+                        <div class="button-group">
+                            <button class="support-btn" data-level="standart">Standart</button>
+                            <button class="support-btn active" data-level="oncelikli">Öncelikli</button>
+                            <button class="support-btn" data-level="kurumsal">Kurumsal</button>
+                        </div>
+                    </div>
+
+                    <!-- Eklentiler -->
+                    <div class="addons">
+                        <label>Eklentiler</label>
+                        <div class="addon-item">
+                            <span>API Erişimi</span>
+                            <div class="toggle active" data-addon="api">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="addon-item">
+                            <span>Gelişmiş Analitik</span>
+                            <div class="toggle" data-addon="analytics">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="addon-item">
+                            <span>Özel Markalama</span>
+                            <div class="toggle" data-addon="branding">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fiyat Özeti -->
+                    <div class="price-summary">
+                        <div class="price-item">
+                            <span>Temel Plan</span>
+                            <span id="base-plan-price">$250/ay</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Kullanıcı Maliyeti</span>
+                            <span id="user-cost">$92.50/ay</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Depolama Maliyeti</span>
+                            <span id="storage-cost">$187.50/ay</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Öncelikli Destek</span>
+                            <span id="support-cost">$150/ay</span>
+                        </div>
+                        <div class="price-item">
+                            <span>API Erişimi</span>
+                            <span id="api-cost">$75/ay</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeler Sayfası -->
+                <div class="page-content" id="page-projeler">
+                    <h2 class="section-title">PROJELERİNİZ</h2>
+                    <div class="project-list">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>E-Ticaret Platformu</h3>
+                                <span class="project-status active">Aktif</span>
+                            </div>
+                            <p class="project-desc">Kurumsal e-ticaret çözümü için fiyatlandırma planı</p>
+                            <div class="project-meta">
+                                <span>Oluşturulma: 15.06.2026</span>
+                                <span>Son Güncelleme: Dün</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>CRM Sistemi</h3>
+                                <span class="project-status pending">Beklemede</span>
+                            </div>
+                            <p class="project-desc">Müşteri ilişkileri yönetim sistemi projesi</p>
+                            <div class="project-meta">
+                                <span>Oluşturulma: 10.06.2026</span>
+                                <span>Son Güncelleme: 2 gün önce</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Mobil Uygulama</h3>
+                                <span class="project-status completed">Tamamlandı</span>
+                            </div>
+                            <p class="project-desc">iOS ve Android için mobil uygulama fiyatlandırması</p>
+                            <div class="project-meta">
+                                <span>Oluşturulma: 01.06.2026</span>
+                                <span>Son Güncelleme: 1 hafta önce</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-project">+ Yeni Proje Ekle</button>
+                    </div>
+                </div>
+
+                <!-- Geçmiş Sayfası -->
+                <div class="page-content" id="page-gecmis">
+                    <h2 class="section-title">HESAPLAMA GEÇMİŞİ</h2>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-date">17.06.2026 - 02:15</div>
+                            <div class="history-details">
+                                <div class="history-plan">Öncelikli Plan</div>
+                                <div class="history-users">185 Kullanıcı</div>
+                                <div class="history-storage">1250 GB</div>
+                            </div>
+                            <div class="history-total">$755.00/ay</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">16.06.2026 - 14:30</div>
+                            <div class="history-details">
+                                <div class="history-plan">Standart Plan</div>
+                                <div class="history-users">120 Kullanıcı</div>
+                                <div class="history-storage">800 GB</div>
+                            </div>
+                            <div class="history-total">$470.00/ay</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">15.06.2026 - 09:45</div>
+                            <div class="history-details">
+                                <div class="history-plan">Kurumsal Plan</div>
+                                <div class="history-users">300 Kullanıcı</div>
+                                <div class="history-storage">2500 GB</div>
+                            </div>
+                            <div class="history-total">$1,275.00/ay</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">14.06.2026 - 16:20</div>
+                            <div class="history-details">
+                                <div class="history-plan">Öncelikli Plan</div>
+                                <div class="history-users">200 Kullanıcı</div>
+                                <div class="history-storage">1500 GB</div>
+                            </div>
+                            <div class="history-total">$825.00/ay</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ayarlar Sayfası -->
+                <div class="page-content" id="page-ayarlar">
+                    <h2 class="section-title">AYARLAR</h2>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Karanlık Mod</h3>
+                                <p>Arayüz temasını değiştir</p>
+                            </div>
+                            <div class="toggle active">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Bildirimler</h3>
+                                <p>E-posta bildirimlerini al</p>
+                            </div>
+                            <div class="toggle active">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Otomatik Kaydet</h3>
+                                <p>Hesaplamaları otomatik kaydet</p>
+                            </div>
+                            <div class="toggle active">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Dil</h3>
+                                <p>Arayüz dili</p>
+                            </div>
+                            <select class="setting-select">
+                                <option value="tr">Türkçe</option>
+                                <option value="en">English</option>
+                                <option value="de">Deutsch</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Para Birimi</h3>
+                                <p>Fiyat birimi</p>
+                            </div>
+                            <select class="setting-select">
+                                <option value="usd">USD ($)</option>
+                                <option value="eur">EUR (€)</option>
+                                <option value="try">TRY (₺)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yardım Sayfası -->
+                <div class="page-content" id="page-yardim">
+                    <h2 class="section-title">YARDIM MERKEZİ</h2>
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h3>Sıkça Sorulan Sorular</h3>
+                            <div class="faq-item">
+                                <div class="faq-question">Nasıl fiyat hesaplaması yaparım?</div>
+                                <div class="faq-answer">Panel sayfasından ekip üyeleri, depolama ve destek seviyesini seçerek anlık fiyat hesaplaması yapabilirsiniz.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">Planımı nasıl değiştiririm?</div>
+                                <div class="faq-answer">Destek seviyesi butonlarına tıklayarak planınızı anında değiştirebilirsiniz.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">Eklentiler nasıl çalışır?</div>
+                                <div class="faq-answer">Eklentiler yanındaki toggle düğmelerine tıklayarak açıp kapatabilirsiniz.</div>
+                            </div>
+                        </div>
+                        <div class="help-section">
+                            <h3>İletişim</h3>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span>destek@fiyathesap.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    <span>+90 212 555 0000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary">Destek Talebi Oluştur</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Sütun - Hesaplama Sonuçları -->
+            <div class="results-panel">
+                <h2 class="section-title">HESAPLAMA SONUÇLARI</h2>
+                
+                <div class="total-section">
+                    <span class="total-label">TOPLAM AYLIK MALİYET</span>
+                    <span class="total-price" id="total-monthly">$755.00 / AY</span>
+                    <span class="yearly-estimate" id="yearly-estimate">Tahmini Yıllık: $9,060.00</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Teklif Oluştur
+                    </button>
+                    <button class="btn-secondary">Planı İncele</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt Bölüm - Proje Tanıtım -->
+        <div class="promo-section">
+            <h1 class="promo-title">Fiyat Hesaplama Aracı</h1>
+            <p class="promo-description">
+                İşletmelere özel dinamik fiyat hesaplama aracı. Kullanıcıların hizmet seçeneklerini belirleyerek anlık fiyat hesaplaması yapmasını sağlayan modern ve kullanıcı dostu çözüm.
+            </p>
+            <div class="tech-tags">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">API</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
